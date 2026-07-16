@@ -14,7 +14,6 @@ public class Tank_Movement : MonoBehaviour
     [SerializeField] LayerMask suspensionMask;
     [SerializeField] float suspensionMaxDistance;
     [SerializeField] float suspensionRestDistance;
-    [SerializeField] float suspensionStartDistance;
     [SerializeField] float suspensionSpringStrength;
     [SerializeField] float suspensionSpringDamper;
 
