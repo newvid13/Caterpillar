@@ -33,6 +33,7 @@ public class Tank_Movement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         moveAction = InputSystem.actions.FindAction("Move");
 
+        //Lower center of mass
         Vector3 centerOfMass = rb.centerOfMass;
         centerOfMass.y += centreOfGravityOffset;
         rb.centerOfMass = centerOfMass;
@@ -43,8 +44,12 @@ public class Tank_Movement : MonoBehaviour
         Vector2 input = moveAction.ReadValue<Vector2>();
 
         TireRaycast(input);
+        SetConstraints(input);
+    }
 
-        if(input == Vector2.zero)
+    private void SetConstraints(Vector2 input)
+    {
+        if (input == Vector2.zero)
         {
             rb.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezePositionX |
                                 RigidbodyConstraints.FreezeRotationY;
