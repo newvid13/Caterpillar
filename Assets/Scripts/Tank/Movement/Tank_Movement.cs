@@ -1,11 +1,10 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Tank_Movement : MonoBehaviour
 {
-    InputAction moveAction;
+    Vector2 input;
 
-    [Header("Body")]
+    [Header("Tank Body")]
     Rigidbody rb;
     public Transform[] tirePositions;
     public float centreOfGravityOffset = -1f;
@@ -31,7 +30,6 @@ public class Tank_Movement : MonoBehaviour
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
-        moveAction = InputSystem.actions.FindAction("Move");
 
         //Lower center of mass
         Vector3 centerOfMass = rb.centerOfMass;
@@ -39,10 +37,13 @@ public class Tank_Movement : MonoBehaviour
         rb.centerOfMass = centerOfMass;
     }
 
+    public void SetInput(Vector2 value)
+    {
+        input = value;
+    }
+
     private void FixedUpdate()
     {
-        Vector2 input = moveAction.ReadValue<Vector2>();
-
         TireRaycast(input);
         SetConstraints(input);
     }

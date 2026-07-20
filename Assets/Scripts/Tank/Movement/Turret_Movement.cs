@@ -1,25 +1,25 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-public class Turret_Control : MonoBehaviour
+public class Turret_Movement : MonoBehaviour
 {
-    InputAction lookAction;
+    Vector2 input;
 
+    [Header("Turret Body")]
     [SerializeField] Transform turret;
+    [SerializeField] Transform weaponMount;
     [SerializeField] Vector2 mouseSensitivity;
     [SerializeField] Vector2 maxMouseVelocity;
     [SerializeField] Vector2 verticalAngleRange;
     Vector2 mouseVel = Vector2.zero;
     Vector2 currentRotation = Vector2.zero;
 
-    private void Start()
+    public void SetInput(Vector2 value)
     {
-        lookAction = InputSystem.actions.FindAction("Look");
+        input = value;
     }
 
     private void Update()
     {
-        Vector2 input = lookAction.ReadValue<Vector2>();
         RotateTurret(input);
     }
 
@@ -34,6 +34,8 @@ public class Turret_Control : MonoBehaviour
 
         currentRotation += mouseVel * Time.deltaTime;
         currentRotation.y = Mathf.Clamp(currentRotation.y, verticalAngleRange.x, verticalAngleRange.y);
-        turret.transform.localRotation = Quaternion.Euler(currentRotation.y, currentRotation.x, 0);
+
+        turret.transform.localRotation = Quaternion.Euler(0, currentRotation.x, 0);
+        weaponMount.transform.localRotation = Quaternion.Euler(currentRotation.y, 0, 0);
     }
 }
